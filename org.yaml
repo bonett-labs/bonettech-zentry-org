@@ -1,0 +1,772 @@
+# ============================================
+# ESTRUTURA ORGANIZACIONAL - BONETTTECH
+# Startup de Tecnologia focada em Inovação
+# ============================================
+
+---
+# NÍVEL 1: VICE-PRESIDÊNCIAS
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: vp-technology
+  title: Vice-Presidência de Tecnologia
+  description: Responsável por toda a operação tecnológica e produtos digitais
+  tags:
+    - leadership
+    - c-level
+spec:
+  type: vice-presidency
+  profile:
+    displayName: VP de Tecnologia
+    email: vp-tech@bonetttech.com
+    picture: https://avatars.bonetttech.com/vp-tech.jpg
+  children:
+    - alliance-product-engineering
+    - alliance-data-ai
+    - alliance-platform-infrastructure
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: vp-innovation
+  title: Vice-Presidência de Inovação
+  description: Pesquisa, desenvolvimento e novas tecnologias
+  tags:
+    - leadership
+    - c-level
+    - innovation
+spec:
+  type: vice-presidency
+  profile:
+    displayName: VP de Inovação
+    email: vp-innovation@bonetttech.com
+  children:
+    - alliance-research-development
+    - alliance-emerging-tech
+
+---
+# NÍVEL 2: ALIANÇAS
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: alliance-product-engineering
+  title: Aliança de Engenharia de Produto
+  description: Desenvolvimento de produtos digitais e experiência do usuário
+  tags:
+    - alliance
+    - product
+    - engineering
+spec:
+  type: alliance
+  profile:
+    displayName: Product Engineering Alliance
+    email: product-engineering@bonetttech.com
+  parent: vp-technology
+  children:
+    - tribe-mobile-apps
+    - tribe-web-platforms
+    - tribe-devtools
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: alliance-data-ai
+  title: Aliança de Dados e IA
+  description: Inteligência Artificial, Machine Learning e Analytics
+  tags:
+    - alliance
+    - data
+    - ai
+    - ml
+spec:
+  type: alliance
+  profile:
+    displayName: Data & AI Alliance
+    email: data-ai@bonetttech.com
+  parent: vp-technology
+  children:
+    - tribe-machine-learning
+    - tribe-data-engineering
+    - tribe-analytics
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: alliance-platform-infrastructure
+  title: Aliança de Plataforma e Infraestrutura
+  description: Cloud, DevOps, SRE e Segurança
+  tags:
+    - alliance
+    - platform
+    - infrastructure
+    - devops
+spec:
+  type: alliance
+  profile:
+    displayName: Platform & Infrastructure Alliance
+    email: platform@bonetttech.com
+  parent: vp-technology
+  children:
+    - tribe-cloud-platform
+    - tribe-devops-sre
+    - tribe-security
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: alliance-research-development
+  title: Aliança de Pesquisa e Desenvolvimento
+  description: R&D, POCs e experimentos tecnológicos
+  tags:
+    - alliance
+    - research
+    - innovation
+spec:
+  type: alliance
+  profile:
+    displayName: Research & Development Alliance
+    email: research@bonetttech.com
+  parent: vp-innovation
+  children:
+    - tribe-ai-research
+    - tribe-innovation-lab
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: alliance-emerging-tech
+  title: Aliança de Tecnologias Emergentes
+  description: Blockchain, Web3, IoT e tecnologias disruptivas
+  tags:
+    - alliance
+    - emerging-tech
+    - blockchain
+    - web3
+spec:
+  type: alliance
+  profile:
+    displayName: Emerging Technologies Alliance
+    email: emerging-tech@bonetttech.com
+  parent: vp-innovation
+  children:
+    - tribe-blockchain
+    - tribe-iot-edge
+
+---
+# NÍVEL 3: TRIBOS
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-mobile-apps
+  title: Tribo de Apps Mobile
+  description: Desenvolvimento de aplicativos iOS e Android
+  tags:
+    - tribe
+    - mobile
+    - ios
+    - android
+  annotations:
+    slack.com/channel: "#tribe-mobile"
+    pagerduty.com/service-id: "P12MOBILE"
+spec:
+  type: tribe
+  profile:
+    displayName: Mobile Apps Tribe
+    email: mobile@bonetttech.com
+  parent: alliance-product-engineering
+  children:
+    - team-ios
+    - team-android
+    - team-react-native
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-web-platforms
+  title: Tribo de Plataformas Web
+  description: Desenvolvimento de aplicações web e frontend
+  tags:
+    - tribe
+    - web
+    - frontend
+  annotations:
+    slack.com/channel: "#tribe-web"
+spec:
+  type: tribe
+  profile:
+    displayName: Web Platforms Tribe
+    email: web@bonetttech.com
+  parent: alliance-product-engineering
+  children:
+    - team-customer-portal
+    - team-admin-dashboard
+    - team-design-system
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-devtools
+  title: Tribo de Developer Tools
+  description: Ferramentas internas para desenvolvedores
+  tags:
+    - tribe
+    - devtools
+    - dx
+  annotations:
+    slack.com/channel: "#tribe-devtools"
+spec:
+  type: tribe
+  profile:
+    displayName: DevTools Tribe
+    email: devtools@bonetttech.com
+  parent: alliance-product-engineering
+  children:
+    - team-backstage
+    - team-cli-tools
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-machine-learning
+  title: Tribo de Machine Learning
+  description: Modelos de ML, MLOps e produtização de IA
+  tags:
+    - tribe
+    - ml
+    - ai
+    - mlops
+  annotations:
+    slack.com/channel: "#tribe-ml"
+spec:
+  type: tribe
+  profile:
+    displayName: Machine Learning Tribe
+    email: ml@bonetttech.com
+  parent: alliance-data-ai
+  children:
+    - team-nlp
+    - team-computer-vision
+    - team-mlops
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-data-engineering
+  title: Tribo de Engenharia de Dados
+  description: Pipelines, Data Lakes e infraestrutura de dados
+  tags:
+    - tribe
+    - data-engineering
+    - etl
+  annotations:
+    slack.com/channel: "#tribe-data-eng"
+spec:
+  type: tribe
+  profile:
+    displayName: Data Engineering Tribe
+    email: data-eng@bonetttech.com
+  parent: alliance-data-ai
+  children:
+    - team-data-platform
+    - team-streaming
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-analytics
+  title: Tribo de Analytics
+  description: Business Intelligence e análise de dados
+  tags:
+    - tribe
+    - analytics
+    - bi
+  annotations:
+    slack.com/channel: "#tribe-analytics"
+spec:
+  type: tribe
+  profile:
+    displayName: Analytics Tribe
+    email: analytics@bonetttech.com
+  parent: alliance-data-ai
+  children:
+    - team-product-analytics
+    - team-business-intelligence
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-cloud-platform
+  title: Tribo de Cloud Platform
+  description: AWS, Kubernetes e plataforma cloud
+  tags:
+    - tribe
+    - cloud
+    - aws
+    - kubernetes
+  annotations:
+    slack.com/channel: "#tribe-cloud"
+spec:
+  type: tribe
+  profile:
+    displayName: Cloud Platform Tribe
+    email: cloud@bonetttech.com
+  parent: alliance-platform-infrastructure
+  children:
+    - team-kubernetes
+    - team-cloud-infrastructure
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-devops-sre
+  title: Tribo de DevOps e SRE
+  description: CI/CD, observabilidade e confiabilidade
+  tags:
+    - tribe
+    - devops
+    - sre
+    - reliability
+  annotations:
+    slack.com/channel: "#tribe-sre"
+    pagerduty.com/escalation-policy: "SRE_PRIMARY"
+spec:
+  type: tribe
+  profile:
+    displayName: DevOps & SRE Tribe
+    email: sre@bonetttech.com
+  parent: alliance-platform-infrastructure
+  children:
+    - team-cicd
+    - team-observability
+    - team-incident-response
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-security
+  title: Tribo de Segurança
+  description: Security, compliance e privacy
+  tags:
+    - tribe
+    - security
+    - compliance
+  annotations:
+    slack.com/channel: "#tribe-security"
+spec:
+  type: tribe
+  profile:
+    displayName: Security Tribe
+    email: security@bonetttech.com
+  parent: alliance-platform-infrastructure
+  children:
+    - team-appsec
+    - team-infrasec
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-ai-research
+  title: Tribo de Pesquisa em IA
+  description: Pesquisa avançada em IA e novos modelos
+  tags:
+    - tribe
+    - research
+    - ai
+    - innovation
+  annotations:
+    slack.com/channel: "#tribe-ai-research"
+spec:
+  type: tribe
+  profile:
+    displayName: AI Research Tribe
+    email: ai-research@bonetttech.com
+  parent: alliance-research-development
+  children:
+    - team-llm-research
+    - team-rag-systems
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-innovation-lab
+  title: Tribo de Innovation Lab
+  description: Laboratório de experimentos e POCs
+  tags:
+    - tribe
+    - innovation
+    - poc
+    - experiments
+  annotations:
+    slack.com/channel: "#tribe-lab"
+spec:
+  type: tribe
+  profile:
+    displayName: Innovation Lab Tribe
+    email: lab@bonetttech.com
+  parent: alliance-research-development
+  children:
+    - team-poc
+    - team-hackathon
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-blockchain
+  title: Tribo de Blockchain
+  description: Web3, Smart Contracts e DeFi
+  tags:
+    - tribe
+    - blockchain
+    - web3
+    - defi
+  annotations:
+    slack.com/channel: "#tribe-blockchain"
+spec:
+  type: tribe
+  profile:
+    displayName: Blockchain Tribe
+    email: blockchain@bonetttech.com
+  parent: alliance-emerging-tech
+  children:
+    - team-smart-contracts
+    - team-defi
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: tribe-iot-edge
+  title: Tribo de IoT e Edge Computing
+  description: Internet das Coisas e computação na borda
+  tags:
+    - tribe
+    - iot
+    - edge-computing
+  annotations:
+    slack.com/channel: "#tribe-iot"
+spec:
+  type: tribe
+  profile:
+    displayName: IoT & Edge Tribe
+    email: iot@bonetttech.com
+  parent: alliance-emerging-tech
+  children:
+    - team-iot-platform
+    - team-edge-ai
+
+---
+# NÍVEL 4: TIMES (Exemplos de alguns times)
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-ios
+  title: Time iOS
+  description: Desenvolvimento do app iOS nativo
+  tags:
+    - team
+    - mobile
+    - ios
+    - swift
+  annotations:
+    slack.com/channel: "#team-ios"
+    github.com/team-slug: "bonetttech/ios"
+spec:
+  type: team
+  profile:
+    displayName: iOS Team
+    email: ios@bonetttech.com
+  parent: tribe-mobile-apps
+  members:
+    - user:joao.silva
+    - user:maria.santos
+    - user:pedro.oliveira
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-android
+  title: Time Android
+  description: Desenvolvimento do app Android nativo
+  tags:
+    - team
+    - mobile
+    - android
+    - kotlin
+  annotations:
+    slack.com/channel: "#team-android"
+    github.com/team-slug: "bonetttech/android"
+spec:
+  type: team
+  profile:
+    displayName: Android Team
+    email: android@bonetttech.com
+  parent: tribe-mobile-apps
+  members:
+    - user:ana.costa
+    - user:carlos.pereira
+    - user:lucia.fernandes
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-react-native
+  title: Time React Native
+  description: Desenvolvimento cross-platform com React Native
+  tags:
+    - team
+    - mobile
+    - react-native
+    - cross-platform
+  annotations:
+    slack.com/channel: "#team-rn"
+spec:
+  type: team
+  profile:
+    displayName: React Native Team
+    email: react-native@bonetttech.com
+  parent: tribe-mobile-apps
+  members:
+    - user:rafael.alves
+    - user:juliana.rodrigues
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-customer-portal
+  title: Time Customer Portal
+  description: Portal web para clientes externos
+  tags:
+    - team
+    - frontend
+    - react
+    - nextjs
+  annotations:
+    slack.com/channel: "#team-portal"
+spec:
+  type: team
+  profile:
+    displayName: Customer Portal Team
+    email: portal@bonetttech.com
+  parent: tribe-web-platforms
+  members:
+    - user:fernanda.lima
+    - user:gustavo.souza
+    - user:patricia.cunha
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-backstage
+  title: Time Backstage
+  description: Manutenção e evolução do Backstage interno
+  tags:
+    - team
+    - devtools
+    - platform
+    - backstage
+  annotations:
+    slack.com/channel: "#team-backstage"
+    github.com/team-slug: "bonetttech/backstage"
+spec:
+  type: team
+  profile:
+    displayName: Backstage Team
+    email: backstage@bonetttech.com
+  parent: tribe-devtools
+  members:
+    - user:ricardo.mendes
+    - user:camila.azevedo
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-nlp
+  title: Time NLP
+  description: Processamento de Linguagem Natural e LLMs
+  tags:
+    - team
+    - ml
+    - nlp
+    - llm
+  annotations:
+    slack.com/channel: "#team-nlp"
+spec:
+  type: team
+  profile:
+    displayName: NLP Team
+    email: nlp@bonetttech.com
+  parent: tribe-machine-learning
+  members:
+    - user:diego.martins
+    - user:beatriz.cardoso
+    - user:tiago.barbosa
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-mlops
+  title: Time MLOps
+  description: Infraestrutura e deploy de modelos ML
+  tags:
+    - team
+    - mlops
+    - ml
+    - infrastructure
+  annotations:
+    slack.com/channel: "#team-mlops"
+spec:
+  type: team
+  profile:
+    displayName: MLOps Team
+    email: mlops@bonetttech.com
+  parent: tribe-machine-learning
+  members:
+    - user:eduardo.rocha
+    - user:isabela.pinto
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-kubernetes
+  title: Time Kubernetes
+  description: Gestão de clusters K8s e containers
+  tags:
+    - team
+    - kubernetes
+    - containers
+    - k8s
+  annotations:
+    slack.com/channel: "#team-k8s"
+    pagerduty.com/service-id: "PK8STEAM"
+spec:
+  type: team
+  profile:
+    displayName: Kubernetes Team
+    email: k8s@bonetttech.com
+  parent: tribe-cloud-platform
+  members:
+    - user:marcos.silva
+    - user:larissa.santos
+    - user:felipe.oliveira
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-observability
+  title: Time Observability
+  description: Monitoring, logs e métricas
+  tags:
+    - team
+    - observability
+    - monitoring
+    - sre
+  annotations:
+    slack.com/channel: "#team-observability"
+spec:
+  type: team
+  profile:
+    displayName: Observability Team
+    email: observability@bonetttech.com
+  parent: tribe-devops-sre
+  members:
+    - user:andre.carvalho
+    - user:vanessa.costa
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-appsec
+  title: Time AppSec
+  description: Segurança de aplicações
+  tags:
+    - team
+    - security
+    - appsec
+  annotations:
+    slack.com/channel: "#team-appsec"
+spec:
+  type: team
+  profile:
+    displayName: AppSec Team
+    email: appsec@bonetttech.com
+  parent: tribe-security
+  members:
+    - user:renato.gomes
+    - user:adriana.moura
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-llm-research
+  title: Time LLM Research
+  description: Pesquisa em Large Language Models
+  tags:
+    - team
+    - research
+    - llm
+    - ai
+  annotations:
+    slack.com/channel: "#team-llm"
+spec:
+  type: team
+  profile:
+    displayName: LLM Research Team
+    email: llm-research@bonetttech.com
+  parent: tribe-ai-research
+  members:
+    - user:bruno.almeida
+    - user:carolina.freitas
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-smart-contracts
+  title: Time Smart Contracts
+  description: Desenvolvimento de contratos inteligentes
+  tags:
+    - team
+    - blockchain
+    - smart-contracts
+    - solidity
+  annotations:
+    slack.com/channel: "#team-contracts"
+spec:
+  type: team
+  profile:
+    displayName: Smart Contracts Team
+    email: contracts@bonetttech.com
+  parent: tribe-blockchain
+  members:
+    - user:leonardo.dias
+    - user:amanda.ribeiro
